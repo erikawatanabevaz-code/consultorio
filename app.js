@@ -1,0 +1,2 @@
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}
+let promptEvent;const btn=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;btn.hidden=false;});btn?.addEventListener('click',async()=>{if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;btn.hidden=true;promptEvent=null;});
